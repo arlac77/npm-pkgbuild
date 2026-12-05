@@ -51,7 +51,7 @@ test("publish twice", async t => {
 
   let url = "";
 
-  properties.type = "debian";
+  properties.packaging = "debian";
   try {
     url = "not set";
     await publish(file, destination, properties, message => {
@@ -63,7 +63,7 @@ test("publish twice", async t => {
   //t.log(url);
   t.truthy(url.match(/\/debian\/.*\/aarch64\/file1.txt/));
 
-  properties.type = "alpm";
+  properties.packaging = "alpm";
   try {
     url = "not set again";
     await publish(file, destination, properties, message => {

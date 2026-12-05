@@ -97,13 +97,13 @@ See [mf-hosting](https://www.npmjs.com/package/mf-hosting) or [mf-hosting-fronte
     *   [Properties](#properties)
 *   [extractFromPackage](#extractfrompackage)
     *   [Parameters](#parameters-1)
-*   [BUILDAH](#buildah)
 *   [ContentProvider](#contentprovider)
     *   [Parameters](#parameters-2)
     *   [Properties](#properties-1)
     *   [propertiesFor](#propertiesfor)
         *   [Parameters](#parameters-3)
     *   [asyncIterator](#asynciterator)
+*   [BUILDAH](#buildah)
 *   [FileContentProvider](#filecontentprovider)
     *   [Parameters](#parameters-4)
     *   [asyncIterator](#asynciterator-1)
@@ -257,12 +257,6 @@ Extract package definition from package.json.
 
 Returns **AsyncIterable<[PackageDefinition](#packagedefinition)>**&#x20;
 
-## BUILDAH
-
-**Extends DOCKER**
-
-Use buildah @see <https://buildah.io>
-
 ## ContentProvider
 
 Source of package content.
@@ -292,6 +286,12 @@ Returns **[Object](https://developer.mozilla.org/docs/Web/JavaScript/Reference/G
 List all entries.
 
 Returns **AsyncIterable<(ContentEntry | CollectionEntry)>** all entries
+
+## BUILDAH
+
+**Extends DOCKER**
+
+Use buildah @see <https://buildah.io>
 
 ## FileContentProvider
 

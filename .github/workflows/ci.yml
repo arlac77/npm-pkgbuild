@@ -20,6 +20,7 @@ jobs:
           - ubuntu-latest
         node-version:
           - 26.13.1
+          - 26.15.0
     steps:
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -69,7 +70,7 @@ jobs:
       - name: prepare node
         uses: actions/setup-node@v7.2.0
         with:
-          node-version: 26.13.1
+          node-version: 26.15.0
       - name: install
         run: npm ci
       - name: release

@@ -28,7 +28,7 @@ export function createPublishingDetails(locations, properties) {
 
   let publishPropertyFound = false;
 
-  for (const s of ["type"]) {
+  for (const s of ["type", "packaging"]) {
     const key = properties?.[s];
     if (key !== undefined) {
       const envKey = `PKGBUILD_PUBLISH_${key.toUpperCase()}`;
@@ -60,7 +60,13 @@ export function createPublishingDetails(locations, properties) {
       get url() {
         return url.replace(
           /\{\{(\w+)\}\}/gm,
-          (match, key, offset, string) => properties?.[key] ?? "{{" + key + "}}"
+          (match, key, offset, string) => {
+            let value = properties?.[key];
+            // TODO loop over all packaging members
+          if(value instanceof Set && value.size === 1) {
+            value = [...value][0];
+          }
+          return value ?? "{{" + key + "}}"; }
         );
       }
     };
